@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link href="https://fonts.cdnfonts.com/css/simply-rounded" rel="stylesheet">
+                
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+
+@font-face {
+  font-family: "PopRumKiwiTelop";
+  src: url("https://cdn.jsdelivr.net/gh/ribbonyxofficial/japanese-fonts@main/japanese-fonts-io/poprumkiwi-telop.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+
+  /* =========================
+     BACKGROUND SYSTEM
+  ========================== */
+  --bg-dark: #140016;
+  --bg-light: #ffe4ec;
+  --bg-main: #51536E;
+  --bg-secondary: #76728F;
+  --bg-soft: #B29DB0;
+
+  /* =========================
+     PANEL SYSTEM
+  ========================== */
+  --panel-dark: #1d0022;
+  --panel-soft: #2a004d;
+  --panel-light: #fff0f6;
+  --panel-glass: rgba(29, 0, 34, 0.65);
+
+  /* =========================
+     ACCENT SYSTEM
+  ========================== */
+  --accent-dark: #c77aa8;
+  --accent-light: #e6a8c8;
+
+  --accent-pink: #D8B7C7;
+
+  --accent-sakura-mist: #fdd9d9;
+  --accent-blush-white: #FDF7F9;
+  --accent-misty-petal: #D8B9D4;
+  --accent-whisper-pink: #F7E1F3;
+
+  --accent-hover: #FFC2CC;
+  --accent-active: #EAA6B2;
+  --accent-soft: #FAD9DF;
+
+  --accent-heart: #CFA3B8;
+  --accent-melody: #fce6f5;
+  --accent-ribbon: #ffbbdc;
+
+  /* =========================
+     RIBBON SYSTEM
+  ========================== */
+  --ribbon-main: #ffbbdc;
+  --ribbon-soft: #ffd1e9;
+  --ribbon-display: #7f7ea6;
+  --ribbon-goth: #525170;
+  --ribbon-sakura: #ffd2dd;
+
+  --ribbon-dust: #E99CD2;
+  --ribbon-accent: #FAAFE4;
+  --ribbon-lavender: #C18DCC;
+  --ribbon-gothic-secondary: #160A20;
+  --ribbon-blackletter: #301E46;
+
+  --ribbon-lilac: #f1b2fa;
+  --ribbon-light: #e3e6e8;
+  --ribbon-ui: #3a2145;
+
+  /* =========================
+     TEXT SYSTEM
+  ========================== */
+  --text-dark: #f6cfe3;
+  --text-light: #5a2a3c;
+  --text-muted: rgba(246, 207, 227, 0.65);
+
+  --text-main: #E6D1DC;
+  --text-dark-alt: #3F3A4F;
+
+  /* =========================
+     BORDER SYSTEM
+  ========================== */
+  --border-hover: #ff69b4;
+  --border-soft: #9A86A0;
+  --border-strong: rgba(199, 122, 168, 0.4);
+
+  /* =========================
+     SHADOWS / GLOWS
+  ========================== */
+  --shadow-base: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.2);
+  --shadow-deep: rgba(40,38,60,0.6);
+
+  --shadow-soft: 0 0 15px rgba(199, 122, 168, 0.15);
+  --shadow-glow: 0 0 25px rgba(199, 122, 168, 0.35);
+
+  --glow: rgba(199, 122, 168, 0.3);
+  --glow-strong: rgba(230, 168, 200, 0.45);
+
+  --glow-pink: rgba(216,183,199,0.7);
+  --glow-lilac: rgba(178,157,176,0.6);
+
+  --effect-glow: rgba(255, 182, 193, 0.5);
+
+  /* =========================
+     STATE COLORS
+  ========================== */
+  --state-success: #fce6f5;
+  --state-warning: #fdd9d9;
+  --state-error: #c77aa8;
+  --state-info: #ffd1e6;
+
+  /* =========================
+     SPACING SYSTEM
+  ========================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* =========================
+     RADIUS SYSTEM
+  ========================== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* =========================
+     TRANSITIONS
+  ========================== */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 320ms ease;
+
+  /* =========================
+     SHAPE SYSTEM
+  ========================== */
+  --shape-squircle: path("M20,0 C8,0 0,8 0,20 C0,32 8,40 20,40 C32,40 40,32 40,20 C40,8 32,0 20,0 Z");
+
+  /* =========================
+     EFFECT LAYERS
+  ========================== */
+  --blur-glass: blur(14px);
+  --blur-soft: blur(8px);
+
+  /* =========================
+     BACKDROP EFFECTS
+  ========================== */
+  --backdrop-glass-dark: rgba(29, 0, 34, 0.55);
+  --backdrop-glass-light: rgba(255, 228, 236, 0.55);
+
+  --backdrop-sakura-soft: rgba(253, 217, 217, 0.35);
+  --backdrop-sakura-glow: rgba(253, 217, 217, 0.22);
+
+  --backdrop-petal-fade: rgba(230, 168, 200, 0.18);
+  --backdrop-heart-haze: rgba(255, 182, 193, 0.25);
+
+  --backdrop-overlay-dim: rgba(0, 0, 0, 0.35);
+  --backdrop-overlay-soft: rgba(0, 0, 0, 0.15);
+
+  --backdrop-blur-sm: blur(6px);
+  --backdrop-blur-md: blur(12px);
+  --backdrop-blur-lg: blur(18px);
+
+  --backdrop-glow-soft: 0 0 25px rgba(199, 122, 168, 0.25);
+  --backdrop-glow-sakura: 0 0 30px rgba(253, 217, 217, 0.35);
+
+  /* =========================
+     Z-INDEX SYSTEM
+  ========================== */
+  --z-base: 1;
+  --z-floating: 10;
+  --z-overlay: 100;
+  --z-modal: 1000;
+  --z-tooltip: 2000;
+
+  /* =========================
+     SCROLLBAR SYSTEM
+  ========================== */
+  --scrollbar-width: 12px;
+  --scrollbar-track: #ffe4ec;
+  --scrollbar-thumb: #c77aa8;
+  --scrollbar-thumb-hover: #ff69b4;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 470vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  background: var(--panel-dark);
+  font-family: "PopRumKiwiTelop";
+  color: var(--bg-secondary);
+  text-align: center;
+  }
+  
+.swal2-popup {
+  font-family: "PopRumKiwiTelop" !important;
+
+  background: linear-gradient(
+    to bottom,
+    #FAAFE4 0%,
+    #ffbbdc 40%,
+    #C18DCC 100%
+  ) !important;
+
+  border: 1px solid #c77aa8 !important;
+  border-radius: 10px !important;
+
+  box-shadow:
+    inset 0 1px 0 #ffe6f3,
+    inset 0 -1px 0 #a86b95,
+    0 8px 0 #3a2145,
+    0 12px 25px rgba(0,0,0,0.25) !important;
+}
+
+.swal2-title {
+  font-family: "PopRumKiwiTelop" !important;
+  color: #fff0f6 !important;
+  text-shadow: 0 1px 0 #3a2145;
+}
+
+.swal2-html-container {
+  font-family: "PopRumKiwiTelop" !important;
+  color: #ffe6f3 !important;
+}
+
+.swal2-input {
+  font-family: "PopRumKiwiTelop" !important;
+
+  background: #fff0f6 !important;
+  border: 1px solid #c77aa8 !important;
+  border-radius: 6px !important;
+
+  color: #3a2145 !important;
+
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.1);
+}
+
+.swal2-confirm {
+  font-family: "PopRumKiwiTelop" !important;
+
+  background: linear-gradient(to bottom, #ffbbdc, #C18DCC) !important;
+  border: 1px solid #7a4b6b !important;
+
+  color: #fff0f6 !important;
+
+  box-shadow:
+    inset 0 1px 0 #ffd6eb,
+    0 4px 0 #3a2145 !important;
+}
+
+.swal2-cancel {
+  font-family: "PopRumKiwiTelop" !important;
+
+  background: #3a2145 !important;
+  color: #ffe6f3 !important;
+
+  border: 1px solid #c77aa8 !important;
+
+  box-shadow: 0 4px 0 #1d0022 !important;
+}
+
+.swal2-validation-message {
+  font-family: "PopRumKiwiTelop" !important;
+  background: #3a2145 !important;
+  color: #ffe6f3 !important;
+  border-radius: 6px !important;
+}
+
+.swal2-backdrop-show {
+  background: rgba(29, 0, 34, 0.6) !important;
+  backdrop-filter: blur(6px);
+}
+
+#yamiicore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button {
+  display: inline-block;
+   
+  font-family: "PopRumKiwiTelop";
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #FFF3F9;
+
+  background: linear-gradient(
+    to bottom,
+     #FAAFE4 0%,
+    #ffbbdc 50%,
+    #C18DCC 100%
+  );
+
+  border-radius: 12px;
+
+  border: 1px solid #c77aa8;
+
+  /* top highlight + bottom shadow (fake 3D) */
+  box-shadow:
+    inset 0 1px 0 #e3e6e8,
+    inset 0 -1px 0 #C18DCC,
+    0 2px 0 #525170;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: all 0.05s ease;
+}
+
+/* hover = slight lift */
+.button:hover {
+  filter: brightness(1.08);
+}
+
+/* pressed = real “TalkIt feel” */
+.button:active {
+  transform: translateY(2px);
+
+  box-shadow:
+    inset 0 2px 3px var(--accent-dark),
+    inset 0 -1px 0 var(--glow-pink);
+
+  background: linear-gradient(
+    to bottom,
+    var(--accent-light),
+    var(--accent-heart)
+  );
+}
+
+.buttons {
+  margin-bottom: 18px;
+  }
+  
+.title {
+  font-family: "PopRumKiwiTelop";
+  font-size: 27px;
+  margin-bottom: 9px;
+  color: var(--accent-pink);
+  -webkit-text-stroke: 0.8px var(--accent-dark);
+  text-shadow: 0px 2px 0px var(--accent-dark);
+  }
+  
+.nyan-cat {
+  height: 150px;
+  width: 150px;
+  margin-bottom: 0.4px;
+  }
+
+.nyancat-secondary {
+  transform: scale(0.75);
+  margin-right: 20px;
+  }
+  
+.happy-cat {
+  height: 90px;
+  width: 90px;
+  }
+  
+.puffercat {
+  height: 205px;
+  width: 200px;
+  border-radius: 18px;
+  border: 4px solid var(--accent-pink);
+  outline: var(--accent-dark) solid 3px;
+  backdrop-filter: blur(10px) saturate(180%);
+-webkit-backdrop-filter: blur(10px) saturate(180%);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+  
+.description {
+  display: flex;
+  flex-direction: column;
+  }
+  
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  box-shadow: var(--scrollbar-track-glow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.searchbar {
+  margin-bottom: 18px;
+  }
+
+.win95-btn {
+  font-family: "Simply Rounded";
+  font-size: 12px;
+
+  padding: 4px 12px;
+
+  background: var(--accent-pink);
+  color: #fce6f5;
+
+  border: 4px solid;
+  border-color: #FAD9DF #9A86A0 #9A86A0 #FAD9DF;
+  border-radius: 7px;
+  
+  text-decoration: none;
+
+  /* fake 3D using hard edges only */
+  box-shadow: none;
+  
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.win95-btn:hover {
+  filter: brightness(1.2);
+}
+
+/* pressed = inverted bevel */
+.win95-btn:active {
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding-top: 5px;
+  padding-left: 13px;
+}
+
+.textbox {
+  font-family: "PopRumKiwiTelop";
+  background: var(--accent-melody);
+  color: var(--ribbon-main);
+  border: 2px solid var(--accent-dark);
+  border-radius: 8px;
+  padding: 8px 14px;
+  }
+  
+.textbox::placeholder {
+  color: #c77aa8;
+  }
+  
+.textbox:focus {
+  outline: var(--panel-light) solid 2px;
+  }
+  
+.card {
+  width: 320px;
+  padding: 20px;
+  border-radius: 28px;
+
+  background: var(--panel-glass);
+  border: 2px solid var(--border-soft);
+
+  box-shadow: var(--shadow-soft);
+  filter: var(--filter-soft-blur);
+
+  transition: var(--transition-smooth);
+  margin-bottom: 18px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  filter: var(--filter-glow-blur);
+}
+
+.card2 {
+  width: 320px;
+  padding: 20px;
+  border-radius: 28px;
+
+  background: var(--panel-glass);
+  border: 2px solid var(--border-soft);
+
+  box-shadow: var(--shadow-soft);
+  filter: var(--filter-soft-blur);
+
+  transition: var(--transition-smooth);
+  margin-bottom: 18px;
+}
+
+.card2:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  filter: var(--filter-glow-blur);
+}
+
+#poptart {
+  -webkit-text-stroke: 1px var(--accent-heart);
+  color: var(--accent-heart);
+  }
+</style>
+</head>
+<body>
+
+ 
+<div id="yamiicore">
+
+<div class="cats">
+
+<img src="https://media.tenor.com/-AyTtMgs2mMAAAAi/nyan-cat-nyan.gif" class="nyan-cat">
+
+<img src="https://media.tenor.com/vnkvXD3l-vgAAAAi/happy-cat.gif" class="happy-cat">
+
+</div>
+
+<header class="title">YamiiCore Network</header> 
+
+<div class="buttons">
+
+ <button onclick="openRegister()"  class="button">Register</button>
+ 
+ <button onclick="viewGames()"  class="button">Games</button>
+</div>
+
+</div>
+
+<div class="description">
+
+<img src="https://media1.tenor.com/m/OPG42VTMUrYAAAAC/water-cat.gif" class="puffercat">
+
+</div>
+
+<h1>What's YamiiCore Network?</h1>
+
+<p>YamiiCore Network is a game engine for games (e.g Ribbonmaru, Sakura's Garden, etc.)</p>
+
+<p>The Creator Is Heartzumi (aka EchoxHeartz), According To Heartzumi, The Cat Memes Are From TENOR, She Made This Game Engine So New Games Pop Up.</p>
+
+<p>Choose Any Game You Are Interested In And Play It!</p>
+
+<div class="rainbow-poptart">
+ 
+ <img src="https://media.tenor.com/8lR3_1m-i94AAAAi/cat.gif" class="nyancat-secondary">
+
+</div>
+
+<div class="searchbar">
+ <input type="text" class="textbox" placeholder="Search Games...">
+ <button class="win95-btn">Search</button>
+</div>
+
+<div id="games">
+  <div class="card">
+  <img src="https://i.pinimg.com/736x/19/0a/2e/190a2e08a3e2a125ce5202f282c608c2.jpg" alt="Avatar" style="width:100%">
+  <div class="container">
+    <h4><b>Ribbonmaru</b></h4> 
+    <p>Ribbonmaru Is A Jirai Kei/YamiKawaii Game Created By Yamiikuro (Ribbonyx), According To Her, She Confirmed It Has Been Released In 5/12/2026</p>
+   <a href="https://sites.google.com/view/official-ribbonmaru-web/page-no-1" class="win95-btn">Play</a>
+   </div>
+
+</div>
+
+<div class="card2">  
+   <img src="https://i.pinimg.com/736x/4e/09/0a/4e090a16402d3ab398336a1df2d7ddfd.jpg" alt="Avatar" style="width:100%">
+  <div class="container">
+    <h4><b>Sakura's Garden</b></h4> 
+    <p>Sakura's Garden Was Created In 1/22/2025 And Was Created By Blossom Being, She Is Inactive Until Today, There Was No Clue What Happened To Her.</p>
+   <a href="https://sites.google.com/view/sakurasgarden-sg/home" class="win95-btn">Play</a>
+    </div>
+    
+</div>
+
+<div id="page">
+ <p class="desc">Create A Game With <a href="https://ribbonyxofficial.github.io/yamii.net/" id="poptart">YamiiNet</a><p>
+<script>
+
+function openRegister() {
+  Swal.fire({
+    title: 'Create Account',
+    html: `
+      <input id="swal-username" class="swal2-input" placeholder="Username">
+      <input id="swal-email" class="swal2-input" placeholder="Email">
+      <input id="swal-password" type="password" class="swal2-input" placeholder="Password">
+    `,
+    confirmButtonText: 'REGISTER',
+    focusConfirm: false,
+
+    preConfirm: () => {
+      const username = document.getElementById('swal-username').value;
+      const email = document.getElementById('swal-email').value;
+      const password = document.getElementById('swal-password').value;
+
+      if (!username || !email || !password) {
+        Swal.showValidationMessage('Please fill all fields');
+        return false;
+      }
+
+      return { username, email, password };
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      console.log('Registered user:', result.value);
+
+      Swal.fire({
+        title: 'Welcome!',
+        text: `Account created for ${result.value.username}`,
+        icon: 'success'
+      });
+    }
+  });
+}
+
+function viewGames() {
+  Swal.fire({
+    title: "Games!",
+    text: "To view games, scroll down to the middle, when you see the nyan cat, scroll down and you'll see the games!"
+   });
+  }
+</script>
+
+</body>
+</html>
+
+
